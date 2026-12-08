@@ -34,6 +34,32 @@ _Who it's for, the new value, and why it's urgent to launch now._
 
 > For **[who]**, we will **[value]** because **[urgent why]**.
 
+
+# Problem Hook & Value Proposition (Module 1)
+
+## Responses
+- **Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):** RouteLogic
+- **Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:** If RouteLogic does nothing for the next 12 months, it risks losing market share and its competitive advantage.
+
+Customer churn: Enterprise customers may switch to simpler competitors.
+
+Declining adoption: Frontline employees will increasingly avoid using the platform.
+
+Revenue pressure: Renewals become harder, and pricing power weakens.
+
+Competitive disadvantage: Leaner competitors will win on speed, simplicity and usability.
+
+Brand perception: RouteLogic risks becoming known as a complex, outdated platform rather than an industry leader.
+- **Moment of misery, what is the user likely doing outside the product (Google, spreadsheets, a competitor) because your tool isn’t serving them?:** Users are building their own operational ecosystem around RouteLogic because the product itself creates friction rather than removing it.
+- **Problem hook, summarize the business risk and user pain into one urgent sentence.:** RouteLogic’s growing complexity is frustrating frontline users, pushing them towards spreadsheets and competitors, putting customer retention, revenue and market leadership at serious risk.
+- **Value proposition, based on the proposed initiative (Spotlight or Velocity), what is the new value and why is it urgent to launch now?:** Value Proposition: "Less complexity, faster operations, greater value."
+
+Why now? Because customers are already exploring alternatives. Delaying the transformation risks losing customer trust, adoption and market share.
+
+
+
+
+
 ## 6. Cold-read self-review
 
 _Read your hook back as a skeptical stakeholder. If you don't feel the urgency, that's your data._
