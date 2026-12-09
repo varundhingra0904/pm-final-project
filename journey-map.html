@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diego's Future-State Journey</title>
+<style>
+  @page { size: A4 landscape; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin: 0; padding: 24px; background: #f4f6f9; color: #1f2933; }
+  .page { max-width: 1200px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 28px 32px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+  header h1 { margin: 0; font-size: 26px; }
+  header .vp { margin: 4px 0 8px; font-size: 16px; color: #0b6bcb; font-weight: 600; }
+  header .why { font-size: 13px; color: #52606d; margin: 0 0 6px; }
+  .persona { font-size: 12.5px; background: #eef4fb; border-left: 4px solid #0b6bcb; padding: 8px 12px; margin: 12px 0 20px; border-radius: 4px; }
+  .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; position: relative; margin-bottom: 22px; }
+  .timeline::before { content: ""; position: absolute; top: 22px; left: 8%; right: 8%; height: 4px; background: linear-gradient(90deg,#0b6bcb,#1a9e6b); z-index: 0; }
+  .stage { position: relative; z-index: 1; }
+  .dot { width: 44px; height: 44px; border-radius: 50%; background: #0b6bcb; color: #fff; font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; border: 4px solid #fff; }
+  .stage:nth-child(3) .dot { background: #12875f; }
+  .stage:nth-child(4) .dot { background: #1a9e6b; }
+  .card { background: #fafbfc; border: 1px solid #e1e6ec; border-radius: 10px; padding: 12px 14px; font-size: 12.5px; line-height: 1.4; height: calc(100% - 54px); }
+  .card h2 { margin: 0 0 8px; font-size: 15px; text-align: center; color: #0b3d75; }
+  .card dt { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #52606d; margin-top: 8px; }
+  .card dd { margin: 2px 0 0; }
+  .ab { margin-top: 10px; padding: 7px 9px; background: #e8f6ef; border-radius: 6px; font-weight: 600; color: #0d6b4a; }
+  .ab span { color: #52606d; font-weight: 400; }
+  .adv { border-top: 2px solid #e1e6ec; padding-top: 16px; }
+  .adv h3 { margin: 0 0 10px; font-size: 16px; }
+  .advs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .advs div { background: #0b3d75; color: #fff; border-radius: 10px; padding: 12px 14px; font-size: 13px; }
+  .advs b { display: block; font-size: 14px; margin-bottom: 4px; color: #9fd0ff; }
+  .note { font-size: 11px; color: #7b8794; margin-top: 12px; }
+  @media print { body { background: #fff; padding: 0; } .page { box-shadow: none; padding: 0; } }
+  @media (max-width: 800px) { .timeline { grid-template-columns: 1fr; } .timeline::before { display: none; } .advs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Diego's Future-State Journey</h1>
+    <div class="vp">"Less complexity, faster operations, greater value."</div>
+    <p class="why"><b>Why now:</b> Customers are already evaluating alternatives (UXR-04, UXR-10). Delay risks trust, adoption and market share.</p>
+  </header>
+
+  <div class="persona"><b>Persona:</b> Diego, the Doorstep Driver — a three-year veteran who completes dozens of stops a day, often outdoors and one-handed. <b>Strategy:</b> strip legacy noise so the tool is the fastest for everyday work.</div>
+
+  <ol style="list-style:none;padding:0;margin:0" aria-label="Journey stages">
+  <div class="timeline">
+    <li class="stage">
+      <div class="dot">1</div>
+      <div class="card">
+        <h2>Start Route</h2>
+        <dl>
+          <dt>User Action</dt><dd>Opens app; Start Route is first on the home screen.</dd>
+          <dt>Internal State</dt><dd>Calm and in control; no hunting through menus.</dd>
+          <dt>Pain Point Addressed</dt><dd>Core actions buried 2–3 levels deep (BUG-2079, UXR-11).</dd>
+        </dl>
+        <div class="ab">Surface core actions on home <span>→</span> route starts in one tap.</div>
+      </div>
+    </li>
+    <li class="stage">
+      <div class="dot">2</div>
+      <div class="card">
+        <h2>Arrive &amp; Hand Over</h2>
+        <dl>
+          <dt>User Action</dt><dd>Reaches the doorstep; app shows only the current stop.</dd>
+          <dt>Internal State</dt><dd>Focused; no clutter competing for attention.</dd>
+          <dt>Pain Point Addressed</dt><dd>Feature bloat and legacy noise around the core task (UXR-04, UXR-11).</dd>
+        </dl>
+        <div class="ab">Strip non-essential UI <span>→</span> stop details readable at a glance.</div>
+      </div>
+    </li>
+    <li class="stage">
+      <div class="dot">3</div>
+      <div class="card">
+        <h2>One-Tap Delivered</h2>
+        <dl>
+          <dt>User Action</dt><dd>Taps one large "Delivered" button, one-handed, in the rain.</dd>
+          <dt>Internal State</dt><dd>Relieved; the app is faster than texting.</dd>
+          <dt>Pain Point Addressed</dt><dd>3 taps across 3 screens to mark delivered (BUG-2055, UXR-01).</dd>
+        </dl>
+        <div class="ab">Single-tap completion <span>→</span> no reason to text the dispatcher.</div>
+      </div>
+    </li>
+    <li class="stage">
+      <div class="dot">4</div>
+      <div class="card">
+        <h2>Trust &amp; Move On</h2>
+        <dl>
+          <dt>User Action</dt><dd>Sees instant confirmation, then proceeds to the next stop.</dd>
+          <dt>Internal State</dt><dd>Confident; the app is the system of record.</dd>
+          <dt>Pain Point Addressed</dt><dd>Silent failures and stale status (BUG-2061, BUG-2072, UXR-09).</dd>
+        </dl>
+        <div class="ab">Instant confirmation, queued retry <span>→</span> dispatcher sees status without a text.</div>
+      </div>
+    </li>
+  </div>
+  </ol>
+
+  <section class="adv">
+    <h3>3 Competitive Advantages Over the Manual Workaround (Texting)</h3>
+    <div class="advs">
+      <div><b>1. Speed</b>One tap versus typing a message one-handed; fewer seconds per stop.</div>
+      <div><b>2. Structured data</b>Timestamped, system-recorded deliveries versus unsearchable texts.</div>
+      <div><b>3. Zero dispatcher overhead</b>Status updates automatically; no manual relay or re-entry.</div>
+    </div>
+  </section>
+  <p class="note">Stage 4 depends on fixes beyond the one-tap UI (BUG-2061, BUG-2072); scope them into the initiative.</p>
+</div>
+</body>
+</html>
