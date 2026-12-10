@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLogic Velocity · Roadmap</title>
+<style>
+  :root {
+    --bg:#f4f6f9; --ink:#1f2933; --muted:#52606d; --line:#e1e6ec; --brand:#0b3d75; --accent:#0b6bcb;
+    --qw:#12875f; --qw-bg:#e3f5ec; --fi:#8a6d00; --fi-bg:#fff5cc; --mp:#0b6bcb; --mp-bg:#e1eefb; --ts:#b42318; --ts-bg:#fde7e4;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--brand); color:#fff; padding:22px 32px; }
+  header h1 { margin:0; font-size:24px; }
+  header h1 span { color:#9fd0ff; font-weight:500; }
+  header p { margin:6px 0 0; font-size:13px; color:#cfe3f7; }
+  main { max-width:1300px; margin:0 auto; padding:22px 32px 40px; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:18px; font-size:13px; }
+  .toolbar b { color:var(--muted); margin-right:4px; }
+  .chip { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:5px 12px; cursor:pointer; font-size:12.5px; }
+  .chip.active { background:var(--brand); color:#fff; border-color:var(--brand); }
+  .lanes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .lane { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .lane-head { border-bottom:3px solid var(--accent); padding-bottom:8px; margin-bottom:12px; }
+  .lane.next .lane-head { border-color:#12875f; }
+  .lane.later .lane-head { border-color:#9aa5b1; }
+  .lane-head h2 { margin:0; font-size:16px; letter-spacing:.04em; }
+  .lane-head small { color:var(--muted); font-size:12px; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:11px 13px; margin-bottom:10px; background:#fafbfc; cursor:pointer; transition:box-shadow .15s, transform .15s; }
+  .card:hover { box-shadow:0 3px 10px rgba(0,0,0,.09); transform:translateY(-1px); }
+  .card.hidden { display:none; }
+  .top { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+  .name { font-weight:700; font-size:14px; }
+  .id { color:var(--accent); margin-right:6px; }
+  .badge { font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:999px; white-space:nowrap; text-transform:uppercase; letter-spacing:.03em; }
+  .Quick-Win { background:var(--qw-bg); color:var(--qw); }
+  .Fill-In { background:var(--fi-bg); color:var(--fi); }
+  .Major-Project { background:var(--mp-bg); color:var(--mp); }
+  .Time-Sinker { background:var(--ts-bg); color:var(--ts); }
+  .why { font-size:12.5px; color:var(--muted); margin:8px 0 0; line-height:1.45; }
+  .scores { display:none; margin-top:8px; font-size:12px; color:var(--ink); gap:12px; }
+  .card.open .scores { display:flex; }
+  .empty { font-size:12px; color:#9aa5b1; text-align:center; padding:8px; }
+  .cut { margin-top:26px; background:#fff; border:1px solid var(--line); border-left:5px solid var(--ts); border-radius:12px; padding:16px 18px; }
+  .cut h2 { margin:0 0 4px; font-size:16px; }
+  .cut > p { margin:0 0 12px; font-size:12.5px; color:var(--muted); }
+  .cutgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:10px; }
+  .cutgrid .card { background:#fff; cursor:default; opacity:.92; }
+  .cutgrid .card:hover { transform:none; box-shadow:none; }
+  .legend { margin-top:18px; font-size:12px; color:var(--muted); }
+  @media (max-width:900px) { .lanes { grid-template-columns:1fr; } main,header { padding-left:16px; padding-right:16px; } }
+  @media print { body { background:#fff; } .toolbar { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>RouteLogic <span>Velocity · Roadmap</span></h1>
+  <p>Team: 2 engineers + 1 designer + 1 CS lead · Primary metric: avg daily time lost to manual workarounds (31 min) · Guardrail: Managers × Reporting CSAT 4.5</p>
+</header>
+<main>
+  <div class="toolbar" id="filters">
+    <b>Filter by quadrant:</b>
+    <button class="chip active" data-f="all">All</button>
+    <button class="chip" data-f="Quick-Win">Quick Win</button>
+    <button class="chip" data-f="Major-Project">Major Project</button>
+    <button class="chip" data-f="Fill-In">Fill-In</button>
+    <button class="chip" data-f="Time-Sinker">Time Sinker</button>
+  </div>
+
+  <div class="lanes">
+    <section class="lane now"><div class="lane-head"><h2>NOW</h2><small>Pilot · 4 weeks · 3 accounts</small></div><div id="now"></div></section>
+    <section class="lane next"><div class="lane-head"><h2>NEXT</h2><small>GA Release · weeks 5–8</small></div><div id="next"></div></section>
+    <section class="lane later"><div class="lane-head"><h2>LATER</h2><small>Backlog</small></div><div id="later"></div></section>
+  </div>
+
+  <section class="cut">
+    <h2>Cut List</h2>
+    <p>Not funded for Velocity. Revisit only if the pilot metric or guardrail evidence changes.</p>
+    <div class="cutgrid" id="cut"></div>
+  </section>
+
+  <p class="legend">Click a card to show its Value / Effort scores. Quick Win = high value, low effort · Fill-In = low value, low effort · Time Sinker = low value, high effort.</p>
+</main>
+
+<script>
+const features = [
+  {id:"B6", lane:"now", name:"Driver Alert Notifications", q:"Quick Win", v:4, e:2, why:"Route changes reach drivers late with no push (BUG-2044); it fixes the stale-route workaround and is the only driver-facing item."},
+  {id:"B1", lane:"next", name:"One-Click Compliance Checklist", q:"Quick Win", v:4, e:3, why:"The largest time gap (14.6 vs. 3.0 min) is the biggest block of the 31 min, and drivers use it (64%, CSAT 2.8)."},
+  {id:"B5", lane:"later", name:"Step Progress Indicator", q:"Fill-In", v:2, e:1, why:"Cheap, but it adds UI to an app whose problem is clutter."},
+  {id:"B9", lane:"later", name:"Compliance Audit Trail Export", q:"Fill-In", v:1, e:2, why:"A manager/regulatory feature with no link to workarounds or the primary metric."},
+  {id:"B10", lane:"later", name:"In-App Coordinator Training", q:"Fill-In", v:2, e:2, why:"It teaches around complexity instead of removing it, and doesn't touch the driver."},
+  {id:"B2", lane:"cut", name:"Smart Daily Report Auto-Fill", q:"Time Sinker", v:3, e:4, why:"Only 18% reach the report, and AI work threatens the 4-week window."},
+  {id:"B3", lane:"cut", name:"Shift Handoff Wizard", q:"Fill-In", v:3, e:3, why:"A real 6.8-min gap, but a coordinator step, and only 31% reach it."},
+  {id:"B4", lane:"cut", name:"Mobile-First Coordinator Dashboard", q:"Time Sinker", v:3, e:5, why:"It rebuilds three workflows for coordinators in 4 weeks, and none of them touches Diego's doorstep tap."},
+  {id:"B7", lane:"cut", name:"Contextual AI ETA Display", q:"Fill-In", v:1, e:3, why:"The 11% adoption feature; inline surfacing adds more noise for drivers (CSAT 2.1)."},
+  {id:"B8", lane:"cut", name:"Fleet Analytics Manager View", q:"Time Sinker", v:1, e:5, why:"A Sales-flavored dashboard that doesn't touch the metric, and it risks the guardrail through scope creep."}
+];
+
+const cls = q => q.replace(" ", "-");
+
+function card(f) {
+  const el = document.createElement("div");
+  el.className = "card";
+  el.dataset.q = cls(f.q);
+  el.innerHTML =
+    '<div class="top"><div class="name"><span class="id">' + f.id + '</span>' + f.name + '</div>' +
+    '<span class="badge ' + cls(f.q) + '">' + f.q + '</span></div>' +
+    '<p class="why">' + f.why + '</p>' +
+    '<div class="scores"><span><b>Value:</b> ' + f.v + '/5</span><span><b>Effort:</b> ' + f.e + '/5</span></div>';
+  el.addEventListener("click", () => el.classList.toggle("open"));
+  return el;
+}
+
+features.forEach(f => document.getElementById(f.lane).appendChild(card(f)));
+
+document.getElementById("filters").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === btn));
+  const f = btn.dataset.f;
+  document.querySelectorAll(".lane .card").forEach(c => c.classList.toggle("hidden", f !== "all" && c.dataset.q !== f));
+  ["now", "next", "later"].forEach(id => {
+    const box = document.getElementById(id);
+    box.querySelectorAll(".empty").forEach(n => n.remove());
+    if (!box.querySelector(".card:not(.hidden)")) {
+      const p = document.createElement("div");
+      p.className = "empty";
+      p.textContent = "No matching items";
+      box.appendChild(p);
+    }
+  });
+});
+</script>
+</body>
+</html>
