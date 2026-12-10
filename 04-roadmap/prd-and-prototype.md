@@ -13,24 +13,22 @@
 - **Where the prototype revealed a gap in my PRD logic (what I updated):** _(not filled in)_
 - **My shareable prototype URL:** _(not filled in)_
 
+# PRD & Prototype Sprint (Module 4)
 
-# Roadmap, PRD & Prototype (Module 4)
+## Pick & scope with MoSCoW
+- **The “Now” feature I’m scoping (name + one-line core description):** B6 Driver Alert Notifications
 
-## Your strategic anchors
-- **Persona (M2), who are you solving for?:** The Driver
-- **Primary success metric (M3), your leading indicator:** Average daily time lost to manual workarounds (currently 31 min, up from ~9 min two years ago.
-- **Moment of misery (M2), the specific friction blocking the goal:** At the doorstep, one-handed in the rain, Diego faces a 3-tap, 3-screen "Mark delivered" flow (BUG-2055, High) and abandons the app to text his dispatcher.
-- **Guardrail metric (M3), what must not drop or break:** Managers × Reporting CSAT: 4.5 (Strong)
+Push alerts on route changes/compliance flags
 
-## Scan the backlog & set a human baseline
-- **My instinctive “quick wins” before touching the AI (2 to 3 feature IDs + why):** B2, B4, B1
+Route changes reach drivers late with no push (BUG-2044); it fixes the stale-route workaround
+- **My finalized Must-Haves (after overriding the AI):** Push notification on route reassignment, one tap to the updated route.
+- **What I demoted from Must → Should/Won’t, and why:** _(not filled in)_
 
-## Audit, override & decide
-- **Where did you override the AI? (feature + old vs. new score + why):** _(not filled in)_
-- **Did the AI over-value a Sales/Eng request your M2 interviews don’t support?:** _(not filled in)_
-- **Did it underweight something your M3 cohort/funnel data strongly supports?:** _(not filled in)_
+## Generate your Simplified PRD
+- **One thing my PRD makes explicit that a vague brief would have missed:** _(not filled in)_
 
-## Generate your interactive roadmap
-- **My “Now” lane (this sprint), the 2 to 3 quick wins I’ll build first:** B6 Driver Alert Notifications
-- **What I cut, and the “no” I’m protecting the scope from:** B2,B3,B4,B7,B8
-- **Prototype/roadmap screenshot link (paste into your deliverables):** https://github.com/varundhingra0904/pm-final-project/blob/main/velocity-roadmap.html
+## Prompt-to-prototype sprint
+- **Where did the prototype reveal a gap in my PRD logic? (what I had to update):** _(not filled in)_
+- **My prototype, as a link or a screenshot (publish or share from your tool; in Lovable that is Share → Share Preview, in Bolt Publish → Web. No share URL? Screenshot the working flow):** https://github.com/varundhingra0904/pm-final-project/blob/main/b6-alert-prototype.html
+
+
