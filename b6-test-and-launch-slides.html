@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B6 Driver Alert Notifications · Test & Launch Plan</title>
+<style>
+  :root { --ink:#16181d; --muted:#5b6470; --line:#dfe3e8; --orange:#d9822b; --blue:#2f5bea; --bg:#f3f4f7; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+  .deck { position:relative; height:100%; overflow:hidden; }
+  .slide { display:none; position:absolute; left:50%; top:50%; width:1280px; height:720px; transform-origin:center center; background:#fff; border-radius:14px; box-shadow:0 6px 28px rgba(0,0,0,.1); padding:34px 48px; flex-direction:column; overflow:hidden; }
+  .slide.active { display:flex; }
+  .tag { align-self:flex-start; background:var(--blue); color:#fff; font:700 11px ui-monospace,Menlo,monospace; letter-spacing:.12em; text-transform:uppercase; padding:7px 12px; border-radius:4px; }
+  h1 { margin:14px 0 4px; font-size:44px; letter-spacing:-.02em; line-height:1.05; }
+  h1 .g { background:linear-gradient(90deg,#e0954a,#a35de0,#4a6ff0); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { color:var(--muted); font-size:17px; margin:0 0 18px; }
+  .grid { display:grid; gap:16px; flex:1; min-height:0; }
+  .g4 { grid-template-columns:repeat(2,1fr); grid-template-rows:repeat(2,1fr); }
+  .card { border:1px solid var(--line); padding:14px 18px; display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+  .card .k { font:700 10px ui-monospace,Menlo,monospace; letter-spacing:.12em; color:var(--orange); text-transform:uppercase; margin-bottom:4px; }
+  .card h3 { margin:0 0 8px; font-size:18px; }
+  ul { margin:0; padding:0; list-style:none; font-size:14px; line-height:1.4; }
+  li { position:relative; padding-left:16px; margin-bottom:6px; }
+  li::before { content:""; position:absolute; left:0; top:7px; width:7px; height:7px; background:var(--orange); border-radius:2px; }
+  li b { font-weight:700; }
+  .big { font-size:24px; font-weight:700; color:var(--blue); line-height:1.1; margin:2px 0 4px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:2px; }
+  .stat { background:#f6f8fb; border-radius:8px; padding:8px 12px; flex:1; min-width:110px; }
+  .stat b { display:block; font-size:20px; color:var(--blue); } .stat span { font-size:11.5px; color:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-size:13px; } td { padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:top; } td:first-child { font-weight:700; white-space:nowrap; width:92px; }
+  .go { color:#12875f; } .it { color:#b7791f; } .inv { color:#2f5bea; } .kill { color:#b42318; }
+  .time { display:flex; gap:8px; margin-top:4px; } .ph { flex:1; border-top:4px solid var(--blue); background:#f6f8fb; padding:8px 10px; font-size:12.5px; line-height:1.35; } .ph b { display:block; font-size:13px; } .ph:nth-child(2){border-color:var(--orange)} .ph:nth-child(3){border-color:#12875f}
+  .foot { margin-top:10px; font-size:11.5px; color:var(--muted); display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  a.btn { background:#16181d; color:#fff; text-decoration:none; padding:7px 14px; font-size:12.5px; border-radius:3px; white-space:nowrap; }
+  nav { position:fixed; bottom:12px; left:0; right:0; display:flex; justify-content:center; align-items:center; gap:14px; font-size:13px; color:var(--muted); }
+  nav button { border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 14px; cursor:pointer; font-size:13px; }
+  nav button:disabled { opacity:.4; cursor:default; }
+  @media print { @page { size:1280px 720px; margin:0; } body { background:#fff; } .deck { position:static; height:auto; overflow:visible; } .slide { display:flex !important; position:relative; left:0; top:0; transform:none !important; page-break-after:always; box-shadow:none; border-radius:0; } nav { display:none; } }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- SLIDE 1 -->
+<section class="slide active">
+  <div class="tag">Slide 1 · Context</div>
+  <h1>What it is, <span class="g">and why</span></h1>
+  <p class="sub">B6 Driver Alert Notifications · RouteLogic Velocity · 4-week pilot, 3 accounts</p>
+  <div class="grid g4">
+    <div class="card"><div class="k">The feature</div><h3>Push alerts for route changes</h3>
+      <ul>
+        <li>When dispatch reassigns a route, the driver gets a <b>push within 60 s</b>.</li>
+        <li><b>One tap</b> opens the updated stop list with changes highlighted.</li>
+        <li>For <b>the Driver (Diego)</b>; dispatchers see delivery and acknowledgment on their board.</li>
+      </ul></div>
+    <div class="card"><div class="k">Moment of misery</div><h3>Diego, one-handed in the rain, texts his dispatcher</h3>
+      <ul>
+        <li>At the doorstep, "Mark delivered" is a <b>3-tap, 3-screen</b> flow (BUG-2055, High), so he abandons the app and texts instead.</li>
+        <li>"I tap through three screens. In the rain, at a doorstep, with a package in one hand." (UXR-01)</li>
+        <li>B6 attacks the same off-platform habit from the route-change side: stale routes take <b>8–15 min</b> to arrive (BUG-2044), so drivers rely on texts.</li>
+      </ul></div>
+    <div class="card"><div class="k">Why now</div><h3>Complexity is already costing us accounts</h3>
+      <div class="row">
+        <div class="stat"><b>4 of 5</b><span>accounts cite complexity as a churn reason (was 1 of 8)</span></div>
+        <div class="stat"><b>31 min</b><span>daily time lost to workarounds (was ~9)</span></div>
+        <div class="stat"><b>-12</b><span>coordinator NPS (was +18)</span></div>
+      </div></div>
+    <div class="card"><div class="k">Show it</div><h3>Working prototype</h3>
+      <ul>
+        <li>Dispatcher edits Diego's route → push → tap → updated list → <b>"Got it"</b> → board shows acknowledged.</li>
+        <li>Edge cases: offline, notifications off, mid-delivery, rapid changes.</li>
+      </ul>
+      <div class="foot" style="margin-top:auto"><span>Simulated data, demo clock 10× faster</span><a class="btn" href="b6-alert-prototype.html" target="_blank">Open prototype ↗</a></div></div>
+  </div>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide">
+  <div class="tag">Slide 2 · Experimentation plan</div>
+  <h1>How you'll <span class="g">know it works</span></h1>
+  <p class="sub">One pilot, one primary metric, one guardrail, with the decision rules set before we start.</p>
+  <div class="grid g4">
+    <div class="card"><div class="k">Riskiest assumption</div><h3>Drivers will open and act on alerts</h3>
+      <ul>
+        <li>If alerts are late or ignored, drivers and dispatchers stay on <b>WhatsApp and phone</b>.</li>
+        <li><b>Test:</b> 3 accounts, 4 weeks, with sent / delivered / opened logged per alert (FR6).</li>
+        <li>First check: p95 delivery ≤60 s on Android 12/13 before launch.</li>
+      </ul></div>
+    <div class="card"><div class="k">Metrics</div><h3>One primary, one guardrail</h3>
+      <ul>
+        <li><b>Primary:</b> avg daily time lost to workarounds, <b>31 min → ≤20 min</b>.</li>
+        <li><b>Guardrail:</b> Managers × Reporting CSAT, <b>4.5, must stay ≥4.0</b>.</li>
+        <li>Leading signals: delivery latency (8–15 min today) and alert open rate.</li>
+      </ul></div>
+    <div class="card"><div class="k">Go / no-go</div><h3>The success bar and when we read it</h3>
+      <ul>
+        <li><b>Bar:</b> time lost ≤26 min to proceed, ≤20 min to scale; p95 ≤60 s; 0 silent drops; guardrail ≥4.0.</li>
+        <li><b>Read:</b> weekly check-ins, <b>final decision at end of week 4</b>.</li>
+        <li>NPS and churn lag, so they aren't pilot criteria.</li>
+      </ul></div>
+    <div class="card"><div class="k">What each result means</div><h3>Ship, iterate, investigate or kill</h3>
+      <table>
+        <tr><td class="go">Ship</td><td>≤20 min and guardrail held → GA in weeks 5–8</td></tr>
+        <tr><td class="it">Iterate</td><td>21–26 min → fix open rate or latency, extend pilot</td></tr>
+        <tr><td class="inv">Investigate</td><td>&gt;26 min → check crashes, offline and sync (BUG-2031, 2050, 2072)</td></tr>
+        <tr><td class="kill">Kill</td><td>Guardrail &lt;4.0, or time lost rises</td></tr>
+      </table></div>
+  </div>
+  <div class="foot"><span>Thresholds are proposals, not research findings. Time lost is a blended metric, so alert latency is the cleaner B6 signal.</span></div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide">
+  <div class="tag">Slide 3 · GTM plan</div>
+  <h1>How you'll <span class="g">land it</span></h1>
+  <p class="sub">A quiet, CS-led rollout to existing customers, starting with the accounts most at risk.</p>
+  <div class="grid g4">
+    <div class="card"><div class="k">Launch goal and who it's for</div><h3>Alerts become the way route changes reach drivers</h3>
+      <ul>
+        <li><b>Goal:</b> pilot drivers and dispatchers use alerts instead of WhatsApp and calls.</li>
+        <li><b>Who:</b> drivers (receive), dispatchers (confirm), CS lead (reports).</li>
+        <li><b>Pilot accounts:</b> 3, ideally including an at-risk one.</li>
+      </ul></div>
+    <div class="card"><div class="k">Tier, channels, enablement</div><h3>Tier 2: existing-customer release, no press</h3>
+      <ul>
+        <li><b>Channels:</b> CS-led account emails, in-app release note, dispatcher briefing.</li>
+        <li><b>Enablement:</b> one-page dispatcher guide, a driver tip card, and a CS FAQ.</li>
+        <li>No new settings or training, in keeping with the simplicity story.</li>
+      </ul></div>
+    <div class="card"><div class="k">Owners and phased timeline</div><h3>Four owners, three phases</h3>
+      <ul style="margin-bottom:6px">
+        <li><b>PM:</b> scope, decision · <b>Eng ×2:</b> build, latency test · <b>Design:</b> screens · <b>CS lead:</b> accounts, feedback.</li>
+      </ul>
+      <div class="time">
+        <div class="ph"><b>Pre-pilot</b>Android 12/13 test, baseline metrics</div>
+        <div class="ph"><b>Weeks 1–4</b>Pilot, 3 accounts, weekly read</div>
+        <div class="ph"><b>Weeks 5–8</b>Phased GA if the bar is met</div>
+      </div></div>
+    <div class="card"><div class="k">Success metrics and warning signals</div><h3>What good and bad look like</h3>
+      <ul>
+        <li><b>Success:</b> time lost 31 → ≤20 min; p95 ≤60 s; most alerts opened; guardrail ≥4.0.</li>
+        <li><b>Not working:</b> dispatchers still run WhatsApp groups, alerts often unopened after 5 min, or push failures climb.</li>
+        <li><b>Stop signal:</b> any dip in Managers × Reporting CSAT below 4.0.</li>
+      </ul></div>
+  </div>
+  <div class="foot"><span>Tier, channels, owners and dates are proposals to confirm with the team.</span></div>
+</section>
+
+</div>
+<nav>
+  <button id="prev">← Prev</button><span id="count">1 / 3</span><button id="next">Next →</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')]; let i=0;
+function show(n){ i=Math.max(0,Math.min(slides.length-1,n)); slides.forEach((s,k)=>s.classList.toggle('active',k===i)); document.getElementById('count').textContent=(i+1)+' / '+slides.length; document.getElementById('prev').disabled=i===0; document.getElementById('next').disabled=i===slides.length-1; }
+document.getElementById('prev').onclick=()=>show(i-1); document.getElementById('next').onclick=()=>show(i+1);
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown') show(i+1); if(e.key==='ArrowLeft'||e.key==='PageUp') show(i-1); });
+function fit(){ const s=Math.min((innerWidth-40)/1280,(innerHeight-80)/720); slides.forEach(el=>el.style.transform='translate(-50%,-50%) scale('+s+')'); }
+addEventListener('resize',fit); fit(); show(0);
+</script>
+</body>
+</html>
